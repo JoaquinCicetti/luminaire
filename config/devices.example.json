@@ -1,0 +1,18 @@
+[
+  {
+    "id": "bf1234567890abcdefREPLACE",
+    "name": "Living Room Bulb",
+    "ip": "192.168.1.42",
+    "key": "0123456789abcdef",
+    "version": "3.3",
+    "type": "rgb"
+  },
+  {
+    "id": "bf0987654321fedcbaREPLACE",
+    "name": "Hallway Downlight",
+    "ip": "192.168.1.43",
+    "key": "fedcba9876543210",
+    "version": "3.4",
+    "type": "white"
+  }
+]

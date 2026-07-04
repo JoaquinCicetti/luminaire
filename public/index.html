@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Putero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- ============ Top rail ============ -->
+    <header class="rail">
+      <div class="brand">
+        <span class="brand__bulb" aria-hidden="true"></span>
+        <div class="brand__text">
+          <h1 class="brand__mark">Putero</h1>
+          <p class="brand__sub">Local Tuya light console</p>
+        </div>
+      </div>
+
+      <div class="rail__meta">
+        <span class="pulse" id="pollPulse" title="Live polling"></span>
+        <span class="rail__count" id="onlineCount">— online</span>
+        <button class="btn btn--primary" id="discoverBtn">
+          <span class="btn__scan" aria-hidden="true"></span>
+          Discover
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Tab bar ============ -->
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" role="tab" data-tab="dashboard">
+        Dashboard
+      </button>
+      <button class="tab" role="tab" data-tab="groups">Groups</button>
+      <button class="tab" role="tab" data-tab="scenes">Scenes</button>
+      <button class="tab" role="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="stage">
+      <!-- Dashboard -->
+      <section class="panel is-active" id="panel-dashboard" role="tabpanel">
+        <div class="section-head">
+          <span class="eyebrow">01 / Fixtures</span>
+          <h2 class="section-title">Every light, in reach</h2>
+        </div>
+        <div class="grid" id="deviceGrid"></div>
+      </section>
+
+      <!-- Groups -->
+      <section class="panel" id="panel-groups" role="tabpanel" hidden>
+        <div class="section-head">
+          <span class="eyebrow">02 / Groups</span>
+          <h2 class="section-title">Command many at once</h2>
+          <button class="btn" id="newGroupBtn">New group</button>
+        </div>
+        <div class="grid" id="groupGrid"></div>
+      </section>
+
+      <!-- Scenes -->
+      <section class="panel" id="panel-scenes" role="tabpanel" hidden>
+        <div class="section-head">
+          <span class="eyebrow">03 / Scenes</span>
+          <h2 class="section-title">Snapshots you can replay</h2>
+          <div class="section-head__actions">
+            <button class="btn" id="importSceneBtn">Import</button>
+            <button class="btn btn--primary" id="saveSceneBtn">
+              Save current state
+            </button>
+          </div>
+        </div>
+        <div class="grid grid--scenes" id="sceneGrid"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel" id="panel-settings" role="tabpanel" hidden>
+        <div class="section-head">
+          <span class="eyebrow">04 / Settings</span>
+          <h2 class="section-title">Manage your fixtures</h2>
+          <button class="btn btn--primary" id="addDeviceBtn">Add device</button>
+        </div>
+        <div class="table-wrap" id="settingsList"></div>
+      </section>
+    </main>
+
+    <!-- ============ Toasts ============ -->
+    <div
+      class="toasts"
+      id="toasts"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+    <!-- ============ Modal shell ============ -->
+    <div class="modal-scrim" id="modalScrim" hidden>
+      <div class="modal" role="dialog" aria-modal="true" id="modal">
+        <button class="modal__close" id="modalClose" aria-label="Close">
+          &times;
+        </button>
+        <div class="modal__body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "tuya-light",
+  "version": "0.1.0",
+  "description": "Control Tuya smart lights on the local network — Node backend + web dashboard",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/setup.js",
+    "discover": "node scripts/discover.js"
+  },
+  "keywords": [
+    "tuya",
+    "smart-home",
+    "lights",
+    "local",
+    "lan"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "tuyapi": "^7.7.0"
+  }
+}

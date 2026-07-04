@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# non-npm lockfiles (this project uses package-lock.json)
+pnpm-lock.yaml
+yarn.lock
+
+# editor / tooling session artifacts
+.claude/
+.vscode/
+.idea/
+
+# local device config & secrets (keep the *.example.json templates)
+config/devices.json
+config/groups.json
+.env
+.env.*
+!.env.example
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# editor
+.idea/
+.vscode/
+*.swp
