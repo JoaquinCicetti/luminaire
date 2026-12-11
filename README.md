@@ -36,7 +36,7 @@ npm run demo        # http://localhost:3000, nine simulated devices
 The demo runs the real application code against a simulator that speaks the same
 data points as Tuya hardware. `npm run build:demo` produces a static version of the
 same thing in `apps/web/dist-demo` that runs entirely in the browser and can be
-hosted anywhere (a GitHub Pages workflow is included).
+hosted anywhere.
 
 ## Use it with your own devices
 
