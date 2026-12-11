@@ -3,10 +3,5 @@
     "id": "grp-downstairs",
     "name": "Downstairs",
     "deviceIds": ["bf1234567890abcdefREPLACE", "bf0987654321fedcbaREPLACE"]
-  },
-  {
-    "id": "grp-bedroom",
-    "name": "Bedroom",
-    "deviceIds": ["bf1234567890abcdefREPLACE"]
   }
 ]

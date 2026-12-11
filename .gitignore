@@ -1,37 +1,19 @@
-# dependencies
 node_modules/
+dist/
+dist-demo/
 
-# non-npm lockfiles (this project uses package-lock.json)
-pnpm-lock.yaml
-yarn.lock
-
-# editor / tooling session artifacts
-.claude/
-.vscode/
-.idea/
-
-# local device config & secrets (keep the *.example.json templates)
-config/devices.json
-config/groups.json
+# Your devices and their local keys stay on your machine.
+# Only the *.example.json templates are tracked.
+config/*.json
+!config/*.example.json
+data/
 .env
 .env.*
 !.env.example
 
-# logs
-logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS junk
+*.tmp
 .DS_Store
-.DS_Store?
-._*
-Thumbs.db
-desktop.ini
-
-# editor
-.idea/
+.claude/
 .vscode/
-*.swp
+.idea/
