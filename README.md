@@ -5,6 +5,8 @@ your devices directly over the LAN, and a web dashboard gives you faders, scenes
 animated effects, schedules and an energy view. No cloud is involved at runtime,
 and nothing leaves your network.
 
+**[Try the live demo](https://luminaire.joaquincicetti.com.ar)**: the same code on simulated devices, running in your browser.
+
 ![The Luminaire home page with lights and plugs](docs/screenshots/home.jpg)
 
 ## What it does
