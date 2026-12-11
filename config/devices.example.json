@@ -1,7 +1,7 @@
 [
   {
     "id": "bf1234567890abcdefREPLACE",
-    "name": "Living Room Bulb",
+    "name": "Living room lamp",
     "ip": "192.168.1.42",
     "key": "0123456789abcdef",
     "version": "3.3",
@@ -9,10 +9,18 @@
   },
   {
     "id": "bf0987654321fedcbaREPLACE",
-    "name": "Hallway Downlight",
+    "name": "Hallway downlight",
     "ip": "192.168.1.43",
     "key": "fedcba9876543210",
     "version": "3.4",
     "type": "white"
+  },
+  {
+    "id": "bf5555555555aaaaaaREPLACE",
+    "name": "Coffee machine",
+    "ip": "192.168.1.44",
+    "key": "a1b2c3d4e5f60718",
+    "version": "3.4",
+    "type": "plug"
   }
 ]

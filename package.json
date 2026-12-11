@@ -1,25 +1,40 @@
 {
-  "name": "tuya-light",
-  "version": "0.1.0",
-  "description": "Control Tuya smart lights on the local network — Node backend + web dashboard",
+  "name": "luminaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first control desk for Tuya lights and smart plugs: no cloud at runtime",
   "type": "module",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "setup": "node scripts/setup.js",
-    "discover": "node scripts/discover.js"
-  },
-  "keywords": [
-    "tuya",
-    "smart-home",
-    "lights",
-    "local",
-    "lan"
-  ],
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.19.2",
-    "tuyapi": "^7.7.0"
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w @luminaire/server\" \"npm run dev -w @luminaire/web\"",
+    "dev:demo": "concurrently -n server,web -c yellow,cyan \"npm run dev -w @luminaire/server -- --demo\" \"npm run dev -w @luminaire/web\"",
+    "build": "npm run build -w @luminaire/web",
+    "build:demo": "npm run build:demo -w @luminaire/web",
+    "start": "npm run start -w @luminaire/server",
+    "demo": "npm run start -w @luminaire/server -- --demo",
+    "setup": "npm run setup -w @luminaire/server",
+    "discover": "npm run discover -w @luminaire/server --",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^5.1.2"
   }
 }
