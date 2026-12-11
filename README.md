@@ -26,7 +26,7 @@ and nothing leaves your network.
 ## Try it without any hardware
 
 ```bash
-git clone <this repository>
+git clone https://github.com/JoaquinCicetti/luminaire.git
 cd luminaire
 npm install
 npm run build
