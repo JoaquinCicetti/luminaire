@@ -1,0 +1,50 @@
+# Publishes the backend-free demo (simulated devices running in the browser)
+# to https://luminaire.joaquincicetti.com.ar. Forks without the token skip it.
+name: lab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      LAB_DEPLOY_TOKEN: ${{ secrets.LAB_DEPLOY_TOKEN }}
+    steps:
+      - name: Skip without a deploy token
+        if: env.LAB_DEPLOY_TOKEN == ''
+        run: echo "LAB_DEPLOY_TOKEN is not set, skipping"
+
+      - uses: actions/checkout@v4
+        if: env.LAB_DEPLOY_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.LAB_DEPLOY_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: env.LAB_DEPLOY_TOKEN != ''
+        run: npm ci
+
+      - name: Build the demo
+        if: env.LAB_DEPLOY_TOKEN != ''
+        run: npm run build:demo
+
+      - name: Publish to the lab
+        if: env.LAB_DEPLOY_TOKEN != ''
+        run: |
+          tar -czf site.tgz -C apps/web/dist-demo .
+          curl --fail-with-body -X PUT --data-binary @site.tgz \
+            -H "Authorization: Bearer $LAB_DEPLOY_TOKEN" \
+            https://joaquincicetti.com.ar/api/static/luminaire
