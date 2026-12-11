@@ -1,0 +1,23 @@
+{
+  "name": "@luminaire/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "setup": "tsx src/cli/setup.ts",
+    "discover": "tsx src/cli/discover.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@luminaire/core": "*",
+    "express": "^5.0.1",
+    "tsx": "^4.19.2",
+    "tuyapi": "^7.7.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2"
+  }
+}
